@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your weekly Trader Joe's meal plan: calorie targets, meals, and a shopping list that fits your budget.">
+  <title>My Plan | TJ's Budget Plate</title>
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-plan">
+
+  <a class="skip-link" href="#main">Skip to your plan</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/favicon.svg" alt="" width="32" height="32">
+        <span>TJ's Budget Plate</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Profile</a></li>
+          <li><a href="plan.html" aria-current="page">My Plan</a></li>
+          <li><a href="review.html">Reviews</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Shown when no profile has been saved yet -->
+    <section class="empty-state container" id="empty-state" hidden>
+      <img src="images/favicon.svg" alt="" width="72" height="72">
+      <h1>No plan yet</h1>
+      <p>Fill in your profile and budget first, and we'll build your week.</p>
+      <a class="btn btn-primary" href="index.html">Build my plan</a>
+    </section>
+
+    <div id="plan-content" hidden>
+
+      <!-- ===== Summary ===== -->
+      <section class="plan-hero">
+        <div class="container">
+          <p class="eyebrow">Your week at Trader Joe's</p>
+          <h1 id="plan-title">Here's your week</h1>
+          <p class="lede" id="plan-sub"></p>
+
+          <div class="plan-actions no-print">
+            <a class="btn btn-ghost" href="index.html">Edit profile</a>
+            <button type="button" class="btn btn-ghost" id="shuffle-btn">Shuffle meals</button>
+            <button type="button" class="btn btn-primary" id="print-btn">Print plan &amp; list</button>
+          </div>
+
+          <div class="stat-grid">
+            <!-- Calories -->
+            <article class="stat-card">
+              <h2 class="stat-label">Daily calories</h2>
+              <p class="stat-value"><span id="cal-target">0</span> <small>kcal</small></p>
+              <p class="stat-note" id="cal-note"></p>
+            </article>
+
+            <!-- Macros -->
+            <article class="stat-card">
+              <h2 class="stat-label">Daily macros</h2>
+              <ul class="macro-list" id="macro-list"></ul>
+            </article>
+
+            <!-- Budget -->
+            <article class="stat-card stat-budget">
+              <h2 class="stat-label">Budget check</h2>
+              <p class="stat-value"><span id="spend-total">$0</span> <small>of <span id="budget-total">$0</span></small></p>
+              <div class="meter" role="meter" aria-label="Share of weekly budget" aria-valuemin="0" id="budget-meter">
+                <span class="meter-fill" id="budget-fill"></span>
+              </div>
+              <p class="stat-note" id="budget-note"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Week of meals ===== -->
+      <section class="plan-section" aria-labelledby="week-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="week-title" class="section-title">Your meals</h2>
+            <p class="section-sub">Portions are scaled to your calorie target. Prices are your share of each package.</p>
+          </div>
+
+          <div class="day-tabs no-print" role="tablist" aria-label="Days of the week" id="day-tabs"></div>
+          <div id="day-panels"></div>
+        </div>
+      </section>
+
+      <!-- ===== Shopping list ===== -->
+      <section class="plan-section plan-section-alt" aria-labelledby="list-title">
+        <div class="container">
+          <div class="section-head section-head-row">
+            <div>
+              <h2 id="list-title" class="section-title">Shopping list</h2>
+              <p class="section-sub">Check items off as you shop. We'll remember them on this device.</p>
+            </div>
+            <div class="list-progress">
+              <span id="list-count">0 of 0</span> in your cart
+              <button type="button" class="link-btn no-print" id="clear-checks">Uncheck all</button>
+            </div>
+          </div>
+
+          <div class="shopping-grid" id="shopping-list"></div>
+
+          <p class="list-total">
+            Estimated total at the register: <strong id="list-total">$0.00</strong>
+          </p>
+          <p class="fine-print-dark">Some pantry items (oats, rice, peanut butter) last longer than a week, so next week's list will cost less.</p>
+        </div>
+      </section>
+
+      <!-- ===== Store finder ===== -->
+      <section class="plan-section no-print" aria-labelledby="map-title">
+        <div class="container">
+          <h2 id="map-title" class="section-title">Find your Trader Joe's</h2>
+          <p class="section-sub">Enter a ZIP code or share your location, and we'll list the closest stores.</p>
+
+          <form class="store-form" id="store-form">
+            <label for="store-zip" class="visually-hidden">ZIP code</label>
+            <input type="text" id="store-zip" inputmode="numeric" maxlength="5" placeholder="ZIP code, e.g. 10003" autocomplete="postal-code">
+            <button type="submit" class="btn btn-primary">Find stores</button>
+            <button type="button" class="btn btn-ghost" id="locate-btn">📍 Use my location</button>
+          </form>
+          <p class="store-status" id="store-status" aria-live="polite"></p>
+
+          <div class="store-layout">
+            <ol class="store-list" id="store-results" aria-label="Closest stores"></ol>
+            <div class="map-frame">
+              <iframe id="store-map" title="Map of Trader Joe's stores" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+          <p class="fine-print-dark store-credit">Store locations from the Trader Joe's store locator (New York and New Jersey).
+            Distances are straight-line miles. ZIP lookup by Zippopotam.us.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>TJ's Budget Plate</strong>, a student project for Web Design, NYU, Fall 2026.</p>
+      <p class="fine-print">Product prices and nutrition from <a href="https://tjcatalog.com" target="_blank" rel="noopener">TJ Catalog</a>
+        (snapshot Oct 10, 2026). Not affiliated with Trader Joe's. Prices vary by store. Calorie targets are a general guide, not medical advice.</p>
+    </div>
+  </footer>
+
+  <script src="data/products.js"></script>
+  <script src="data/meals.js"></script>
+  <script src="data/stores.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/store-finder.js"></script>
+</body>
+</html>
